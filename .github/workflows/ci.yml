@@ -30,3 +30,10 @@ jobs:
 
       - name: Build Docker image
         run: docker build -t ukhg-hotel-ml:ci .
+
+
+      - name: Install Azure Bicep
+        run: az bicep install
+
+      - name: Validate Azure infrastructure template
+        run: az bicep build --file infra/main.bicep
