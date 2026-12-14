@@ -1,0 +1,106 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKHG Hotel Cancellation Predictor</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #ffe4ec, #fff0f5);
+            margin: 0;
+            padding: 40px 15px;
+        }
+
+        .container {
+            background: white;
+            max-width: 480px;
+            margin: auto;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            color: #d63384;
+            text-align: center;
+        }
+
+        label {
+            display: block;
+            margin-top: 18px;
+            font-weight: bold;
+        }
+
+        input {
+            width: 100%;
+            padding: 11px;
+            margin-top: 7px;
+            box-sizing: border-box;
+            border: 1px solid #ddd;
+            border-radius: 7px;
+        }
+
+        button {
+            width: 100%;
+            margin-top: 25px;
+            padding: 13px;
+            border: none;
+            border-radius: 7px;
+            background: #e83e8c;
+            color: white;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .result {
+            margin-top: 25px;
+            padding: 18px;
+            background: #fff0f5;
+            border-radius: 8px;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>UKHG Hotel Predictor</h1>
+
+    <p>Enter booking information to estimate cancellation risk.</p>
+
+    <form method="POST">
+
+        <label>Lead Time (days)</label>
+        <input type="number" name="lead_time"
+               min="0" required>
+
+        <label>Previous Cancellations</label>
+        <input type="number" name="previous_cancellations"
+               min="0" required>
+
+        <label>Special Requests</label>
+        <input type="number" name="special_requests"
+               min="0" required>
+
+        <button type="submit">Predict Booking Cancellation</button>
+
+    </form>
+
+    {% if prediction %}
+    <div class="result">
+        <h3>{{ prediction }}</h3>
+        <p>Estimated cancellation probability:
+            {{ "%.2f"|format(probability) }}%
+        </p>
+    </div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
